@@ -2,9 +2,47 @@
 
 Choose a host memory cache for a local mixture-of-experts model before loading its weights. Fabric runs one request at a time and can switch between three pinned GGUF builds behind a loopback Chat Completions gateway.
 
-**Experimental preview 0.1.0-rc.1** · Python 3.11+ · standard library · MIT
+**Experimental preview 0.1.0-rc.2** · Python 3.11+ · standard library · MIT
 
-## Try the planner in 30 seconds
+## Install with one command
+
+In an active Python 3.11+ virtual environment, run this from the extracted [RC2 source](https://github.com/paulkrutkov-stack/local-ai-fabric/releases/tag/v0.1.0-rc.2).
+
+```sh
+python -m pip install .
+```
+
+This installs three commands. Building from source needs setuptools. For an offline install use the release wheel. The external inference engine and model weights are separate.
+
+| Command | Purpose |
+| --- | --- |
+| `fabric-plan --available-mib 15715` | Preview the first two eligible cache sizes, 6 GiB then 4 GiB |
+| `fabric-serve --verify` | Run local qualification and start the Windows gateway |
+| `fabric-report --help` | Summarize IQ4 calibration measurements without sharing raw logs |
+
+## How a request reaches the model
+
+```mermaid
+flowchart TD
+    A["Local client"] --> B["Gateway • 127.0.0.1 port 11436"]
+    B --> C{"Authenticated and idle?"}
+    C -->|No| D["401 or 429"]
+    C -->|Yes| E{"Requested model already running?"}
+    E -->|Yes| J["Forward chat or stream"]
+    E -->|No| F["Stop owned backend and verify weights"]
+    F --> G["Select a cache using available RAM"]
+    G --> H["Check GPU and start llama-server"]
+    H --> I["Verify model output and context"]
+    I -->|Pass| J
+    I -->|Fail| K["Stop backend and report failure"]
+    L["Memory watchdog"] -.-> H
+```
+
+[Measured IQ4 results](BENCHMARK.md) · [Interactive walkthrough source](walkthrough.html) · [Report a planner result](https://github.com/paulkrutkov-stack/local-ai-fabric/issues/new?title=Planner%20feedback)
+
+**First tester task:** Run `fabric-plan` with no arguments. Share your OS, approximate free RAM, and first proposed cache for fabric-qwen35. If no profile fits, include that result too. No GPU is required. Review the output before posting.
+
+## Try the planner from source
 
 Run in the repository directory on Windows or Linux. No GPU, models, downloads or running services required. Tests open temporary loopback ports.
 

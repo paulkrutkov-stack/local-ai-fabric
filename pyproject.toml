@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-ai-fabric"
+version = "0.1.0rc2"
+description = "Plan host cache sizes and serve pinned local MoE models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+fabric-plan = "local_ai_fabric.cli:plan"
+fabric-serve = "local_ai_fabric.cli:serve"
+fabric-report = "local_ai_fabric.cli:report"
+
+[tool.setuptools]
+packages = ["local_ai_fabric"]
+package-dir = {local_ai_fabric = "."}
+include-package-data = false

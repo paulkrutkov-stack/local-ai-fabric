@@ -10,3 +10,7 @@ controller/
 b13801/
 models/
 gateway_key.txt
+
+build/
+dist/
+*.egg-info/
