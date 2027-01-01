@@ -10,7 +10,7 @@ class Tests(unittest.TestCase):
             p=Path(d)/('sha256-'+m['sha']);p.write_bytes(b'GGUFx')
             q=Path(d)/('sha256-'+'0'*64);q.write_bytes(b'GGUFy')
             show={'model_info':{'general.architecture':m['arch']},'details':{'quantization_level':m['quant']},'modelfile':f'FROM "{p}"\nFROM "{q}"\n'}
-            self.assertEqual(direct.source_path(show,m),p)
+            self.assertEqual(direct.source_path(show,m),p.resolve())
     def test_profile_caps_and_adapts(self):
         self.assertEqual([p.name for p in r4.candidates(Path('.'),'fabric-qwen35',21000)],['10G-direct','8G-direct','6G-direct','4G-direct'])
         self.assertEqual([p.name for p in r4.candidates(Path('.'),'fabric-qwen35',14126)],['4G-direct'])
