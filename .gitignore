@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.gguf
+*.log
+*.exe
+*.dll
+controller/
+b13801/
+models/
+gateway_key.txt
